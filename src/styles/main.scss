@@ -1,0 +1,98 @@
+// Theme
+$primary: #258364;
+$link-color: #007bff;
+$link-hover-color: #0062cc;
+$grey-band: #e2e2e2;
+
+@import "bootstrap/scss/bootstrap";
+
+.hero-image {
+  height: 40vh;
+  // Placeholder until the campaign has a hero photo:
+  // add `url(../assets/hero.jpg)` after the gradient.
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0) 30%, #fff),
+    linear-gradient(160deg, #f6a04d, #8ab17d 60%, $primary);
+  background-position: 30% 65%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.bg-grey {
+  background: $grey-band;
+}
+
+.divider {
+  margin-bottom: 1rem;
+}
+
+.scroll-arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+// Partner logos: heights tuned per logo so they look visually balanced.
+.af-logo {
+  height: 5rem;
+}
+.wvf-logo {
+  height: 10rem;
+}
+.dn-logo,
+.dgs-logo {
+  height: 8rem;
+}
+
+// Share buttons, adapted from sharingbuttons.io
+.share-button {
+  display: inline-block;
+  margin: 0.5em;
+  padding: 0.5em 0.75em;
+  border-radius: 5px;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transition: background-color 25ms ease-out;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.4em;
+    vertical-align: top;
+    fill: #fff;
+  }
+
+  &:hover {
+    color: #fff;
+  }
+
+  $share-colors: (
+    facebook: (
+      #3b5998,
+      #2d4373,
+    ),
+    twitter: (
+      #55acee,
+      #2795e9,
+    ),
+    email: (
+      #777,
+      #5e5e5e,
+    ),
+    linkedin: (
+      #0077b5,
+      #046293,
+    ),
+  );
+
+  @each $name, $colors in $share-colors {
+    &--#{$name} {
+      background-color: nth($colors, 1);
+
+      &:hover,
+      &:active {
+        background-color: nth($colors, 2);
+      }
+    }
+  }
+}

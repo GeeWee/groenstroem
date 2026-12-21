@@ -1,0 +1,29 @@
+{
+  "name": "groenstroem",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GeeWee/groenstroem.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/GeeWee/groenstroem/issues"
+  },
+  "homepage": "https://github.com/GeeWee/groenstroem#readme",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "js-cookie": "^3.0.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
+    "vite": "^8.4.4"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
