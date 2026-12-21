@@ -1,7 +1,9 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
+import candidatesPlugin from "./candidates-plugin.js";
 
 export default defineConfig({
+  plugins: [candidatesPlugin()],
   build: {
     rollupOptions: {
       input: {
