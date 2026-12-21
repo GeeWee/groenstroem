@@ -8,6 +8,8 @@ const DESCRIPTIONS_FILE = resolve(
   "src/data/candidate-descriptions.json",
 );
 const MARKER = "<!-- candidates -->";
+// "box-arrow-up-right" from Bootstrap Icons: shows that a link opens a new window.
+const EXTERNAL_LINK_ICON = `<svg class="external-link-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg>`;
 
 function escapeHtml(text) {
   return String(text)
@@ -33,32 +35,35 @@ function renderCandidate(candidate, description) {
     : "";
   return `
     <li class="col">
-      <a class="candidate" href="${escapeHtml(candidate.profileUrl)}" target="_blank" rel="noopener">
+      <div class="candidate">
+        <div class="candidate-text">
+          <h4 class="candidate-name">
+            <a href="${escapeHtml(candidate.profileUrl)}" target="_blank" rel="noopener">${escapeHtml(candidate.name)}${EXTERNAL_LINK_ICON}<span class="visually-hidden"> (åbner kandidatens profil i et nyt vindue)</span></a>
+          </h4>
+          ${title}${descriptionHtml}
+        </div>
         ${picture}
-        <div><span class="candidate-name">${escapeHtml(candidate.name)}</span>${title}${descriptionHtml}</div>
-      </a>
+      </div>
     </li>`;
 }
 
-// Districts alternate between the left and right side on large screens.
+// Each district is a full-width band; every other district has a slightly
+// different background.
+// Large screens show two candidates per row.
 function renderDistrict(district, index, descriptions) {
-  const side = index % 2 === 1 ? " ms-lg-auto" : "";
+  const variant = index % 2 === 1 ? "district--alternate" : "";
   return `
-  <section class="row mb-4">
-    <div class="col-lg-8${side}">
-      <div class="card">
-        <div class="card-body">
-          <h3 class="card-title">${escapeHtml(district.name)}</h3>
-          <h6 class="card-subtitle text-muted mb-3">Du kan sætte ${district.votes} krydser</h6>
-          <ul class="list-unstyled row row-cols-1 row-cols-sm-2 g-3 mb-0">
-            ${district.candidates
-              .map((candidate) =>
-                renderCandidate(candidate, descriptions[candidate.name]),
-              )
-              .join("")}
-          </ul>
-        </div>
-      </div>
+  <section class="district ${variant} py-5">
+    <div class="container">
+      <h3 class="district-title">${escapeHtml(district.name)}</h3>
+      <h6 class="district-title text-muted mb-4">Du kan sætte ${district.votes} krydser</h6>
+      <ul class="list-unstyled row row-cols-1 row-cols-lg-2 g-4 mb-0">
+        ${district.candidates
+          .map((candidate) =>
+            renderCandidate(candidate, descriptions[candidate.name]),
+          )
+          .join("")}
+      </ul>
     </div>
   </section>`;
 }

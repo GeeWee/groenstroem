@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SPREADSHEET = ROOT / "candidates.ods"
 OUTPUT_JSON = ROOT / "src" / "data" / "candidates.json"
 IMAGE_DIR = ROOT / "public" / "candidates"
-# Pictures are shown at 64px; 128px keeps them sharp on high-density screens.
-IMAGE_SIZE = 128
+# Pictures are shown at up to 96px; 192px keeps them sharp on high-density screens.
+IMAGE_SIZE = 192
 
 DISTRICT_SHEETS = [
     "Distrikt A",

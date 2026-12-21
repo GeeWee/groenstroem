@@ -8,11 +8,10 @@ $grey-band: #e2e2e2;
 
 .hero-image {
   height: 40vh;
-  // Placeholder until the campaign has a hero photo:
-  // add `url(../assets/hero.jpg)` after the gradient.
+  // The gradient fades the photo into the white page below it.
   background-image:
     linear-gradient(rgba(255, 255, 255, 0) 30%, #fff),
-    linear-gradient(160deg, #f6a04d, #8ab17d 60%, $primary);
+    url(../assets/hero-image.webp);
   background-position: 30% 65%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -26,16 +25,18 @@ $grey-band: #e2e2e2;
   margin-bottom: 1rem;
 }
 
+.district {
+  background-color: mix($primary, #fff, 5%);
+}
+
+.district--alternate {
+  background-color: mix($primary, #fff, 11%);
+}
+
 .candidate {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  color: inherit;
-  text-decoration: none;
-
-  &:hover .candidate-name {
-    text-decoration: underline;
-  }
 }
 
 .candidate-picture {
@@ -45,10 +46,33 @@ $grey-band: #e2e2e2;
   border-radius: 50%;
   object-fit: cover;
   background-color: $grey-band;
+
+  @include media-breakpoint-up(lg) {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+// Takes the remaining width so the picture sits at the right edge.
+.candidate-text {
+  flex: 1;
 }
 
 .candidate-name {
+  margin-bottom: 0.125rem;
+  font-size: 1.125rem;
   font-weight: 500;
+
+  a {
+    color: inherit;
+  }
+}
+
+.external-link-icon {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.35em;
+  vertical-align: baseline;
 }
 
 .candidate-description {
@@ -62,15 +86,11 @@ $grey-band: #e2e2e2;
 }
 
 // Partner logos: heights tuned per logo so they look visually balanced.
-.af-logo {
-  height: 5rem;
+.klimabevaegelsen-logo {
+  height: 3rem;
 }
-.wvf-logo {
-  height: 10rem;
-}
-.dn-logo,
-.dgs-logo {
-  height: 8rem;
+.dgub-logo {
+  height: 6rem;
 }
 
 // Share buttons, adapted from sharingbuttons.io
