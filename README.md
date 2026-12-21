@@ -34,5 +34,10 @@ The script:
 - writes the public fields (name, title, picture, profile link) and each district's number of votes to `src/data/candidates.json`.
 
 Commit the regenerated `src/data/candidates.json` and `public/candidates/`.
+
+The short text under each candidate lives in `src/data/candidate-descriptions.json`,
+keyed by candidate name. It is edited by hand and the import script never
+touches it. Each text is 2–3 sentences picked from the candidate's own
+description. If a candidate has no entry, the build prints a warning.
 At build time `candidates-plugin.js` renders the JSON into `index.html` where the
 `<!-- candidates -->` marker is.
